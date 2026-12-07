@@ -12,7 +12,8 @@
     "lint:fix": "eslint . --fix",
     "check": "astro check",
     "typecheck": "tsc --noEmit",
-    "theme:create": "tsx scripts/create-post.ts"
+    "theme:create": "tsx scripts/create-post.ts",
+    "theme:create-note": "tsx scripts/create-note.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

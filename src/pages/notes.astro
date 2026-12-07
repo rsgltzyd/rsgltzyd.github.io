@@ -25,7 +25,9 @@ const total = rendered.length
           {rendered.map(({ note, Content }, index) => (
             <article class="stream-card">
               <div class="stream-meta">
-                <time datetime={note.data.pubDate.toISOString()}>{formatDate(note.data.pubDate)}</time>
+                <time datetime={note.data.pubDate.toISOString()}>
+                  {formatDate(note.data.pubDate, 'YYYY-MM-DD HH:mm')}
+                </time>
                 <span>#{total - index}</span>
               </div>
               <div class="stream-text">
