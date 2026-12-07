@@ -1,37 +1,33 @@
 # 雨霖铃
 
-一份用 Astro 做的个人杂志。首页可以读文章、切换浅色 / 深色 / 自动主题。
+基于 [astro-theme-typography](https://github.com/moeyua/astro-theme-typography)（活版印字）的个人站点。
+
+技术栈：Astro 7、npm、GitHub Pages。
 
 ## 本地
 
-Node.js 22。不需要新增依赖。
+需要 Node.js 22。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-构建和预览：
+构建与预览：
 
 ```sh
 npm run build
 npm run preview
 ```
 
-文章是 `src/content/posts/` 里的 Markdown。封面字段仍然必填。首页列表不展示封面，文章页保留封面。
+## 内容
 
-## 示例文章
-
-示例身份只有 `src/components/articles/samplePosts.ts` 里的 `isSamplePost`。白名单是：
-
-- `a-small-beginning`
-- `keeping-a-field-notebook`
-
-首页列表和文章页都调用这个函数，并标「示例文章」。正文保持英文。
+- 正文章：`src/content/posts/`（frontmatter 需要 `title`、`pubDate`、`categories`）
+- 无标题短文：`src/content/notes/`（`pubDate` 必需，`title` 可选），页面路径 `/notes`，不进入首页、归档、分类与主 RSS
+- 关于：`src/content/spec/about.md`
+- 站点配置：只改 `src/.config/user.ts`，不要改 `default.ts`
 
 ## 检查
-
-仓库使用 ESLint（JS / TS / Astro）与 `@astrojs/check` 做代码与类型检查。本地用 Node.js 22：
 
 ```sh
 npm ci
@@ -39,5 +35,3 @@ npm run lint
 npm run check
 npm run build
 ```
-
-需要自动修复可修复的格式或语法问题时可运行 `npm run lint:fix`。

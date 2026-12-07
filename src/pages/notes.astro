@@ -1,0 +1,35 @@
+---
+import { render } from 'astro:content'
+import LayoutDefault from '~/layouts/LayoutDefault.astro'
+import { formatDate, getNotes } from '~/utils'
+
+const notes = await getNotes()
+const rendered = await Promise.all(
+  notes.map(async (note) => {
+    const { Content } = await render(note)
+    return { note, Content }
+  }),
+)
+---
+
+<LayoutDefault>
+  <section flex="~ col gap-7.5">
+    {
+      rendered.length === 0 ? (
+        <p class="text-3.5 op-70">暂无短文。</p>
+      ) : (
+        rendered.map(({ note, Content }) => (
+          <article class="prose">
+            <header flex="~ col gap-2">
+              {note.data.title ? <h2 class="post-title">{note.data.title}</h2> : null}
+              <div class="text-3.5">
+                <time>{formatDate(note.data.pubDate)}</time>
+              </div>
+            </header>
+            <Content />
+          </article>
+        ))
+      )
+    }
+  </section>
+</LayoutDefault>
