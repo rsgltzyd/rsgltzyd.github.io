@@ -10,26 +10,92 @@ const rendered = await Promise.all(
     return { note, Content }
   }),
 )
+const total = rendered.length
 ---
 
 <LayoutDefault>
-  <section flex="~ col gap-7.5">
+  <section class="stream">
+    <h2 class="stream-title font-header">信息流</h2>
+
     {
       rendered.length === 0 ? (
-        <p class="text-3.5 op-70">暂无短文。</p>
+        <p class="stream-empty">还没有短文。</p>
       ) : (
-        rendered.map(({ note, Content }) => (
-          <article class="prose">
-            <header flex="~ col gap-2">
-              {note.data.title ? <h2 class="post-title">{note.data.title}</h2> : null}
-              <div class="text-3.5">
-                <time>{formatDate(note.data.pubDate)}</time>
+        <div class="stream-list">
+          {rendered.map(({ note, Content }, index) => (
+            <article class="stream-card">
+              <div class="stream-meta">
+                <time datetime={note.data.pubDate.toISOString()}>{formatDate(note.data.pubDate)}</time>
+                <span>#{total - index}</span>
               </div>
-            </header>
-            <Content />
-          </article>
-        ))
+              <div class="stream-text">
+                {note.data.title ? <p class="note-title">{note.data.title}</p> : null}
+                <Content />
+              </div>
+            </article>
+          ))}
+        </div>
       )
     }
   </section>
 </LayoutDefault>
+
+<style>
+  .stream-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .stream-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+    margin-top: 1.35rem;
+  }
+
+  .stream-card {
+    background: var(--uno-colors-background);
+    border: 1px solid color-mix(in srgb, var(--uno-colors-primary) 32%, transparent);
+    border-top: 3px solid var(--uno-colors-primary);
+    padding: 18px 22px 16px;
+  }
+
+  .stream-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.875rem;
+    opacity: 0.62;
+  }
+
+  .stream-text {
+    margin-top: 10px;
+    font-size: 1.05rem;
+    line-height: 36px;
+    overflow-wrap: anywhere;
+    background-image: linear-gradient(
+      to bottom,
+      transparent 35px,
+      color-mix(in srgb, var(--uno-colors-primary) 22%, transparent) 35px
+    );
+    background-size: 100% 36px;
+  }
+
+  .stream-text :global(p),
+  .note-title {
+    margin: 0;
+  }
+
+  .note-title {
+    font-weight: 700;
+  }
+
+  .stream-empty {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    opacity: 0.6;
+  }
+</style>

@@ -24,7 +24,6 @@ async function createPost(): Promise<void> {
   const frontmatter = getFrontmatter({
     title: filename,
     pubDate: dayjs().format('YYYY-MM-DD'),
-    categories: '[]',
     description: '\'\'',
     slug: filename.toLowerCase().replace(/\s+/g, '-'),
     draft: isDraft ? 'true' : 'false',

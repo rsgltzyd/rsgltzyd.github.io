@@ -4,31 +4,10 @@ import dayjs from 'dayjs'
 import MarkdownIt from 'markdown-it'
 import sanitizeHtml from 'sanitize-html'
 
-export async function getCategories() {
-  const posts = await getPosts()
-  const categories = new Map<string, Post[]>()
-
-  for (const post of posts) {
-    if (post.data.categories) {
-      for (const c of post.data.categories) {
-        const posts = categories.get(c) || []
-        posts.push(post)
-        categories.set(c, posts)
-      }
-    }
-  }
-
-  return categories
-}
-
-export async function getPosts(isArchivePage = false) {
+export async function getPosts() {
   const posts = await getCollection('posts')
 
   posts.sort((a, b) => {
-    if (isArchivePage) {
-      return dayjs(a.data.pubDate).isBefore(dayjs(b.data.pubDate)) ? 1 : -1
-    }
-
     const aDate = a.data.modDate ? dayjs(a.data.modDate) : dayjs(a.data.pubDate)
     const bDate = b.data.modDate ? dayjs(b.data.modDate) : dayjs(b.data.pubDate)
 
@@ -46,7 +25,10 @@ export async function getNotes() {
   const notes = await getCollection('notes')
 
   notes.sort((a, b) => {
-    return dayjs(a.data.pubDate).isBefore(dayjs(b.data.pubDate)) ? 1 : -1
+    const diff = dayjs(b.data.pubDate).valueOf() - dayjs(a.data.pubDate).valueOf()
+    if (diff !== 0)
+      return diff
+    return a.id < b.id ? 1 : -1
   })
 
   if (import.meta.env.PROD) {
@@ -69,12 +51,4 @@ export function getPostDescription(post: Post) {
 
 export function formatDate(date: Date, format: string = 'YYYY-MM-DD') {
   return dayjs(date).format(format)
-}
-
-export function getPathFromCategory(
-  category: string,
-  category_map: { name: string, path: string }[],
-) {
-  const mappingPath = category_map.find(l => l.name === category)
-  return mappingPath ? mappingPath.path : category
 }

@@ -1,7 +1,6 @@
 ---
 import type { Post } from '~/types'
 import { formatDate } from '~/utils'
-import PostCategory from './PostCategory.astro'
 
 interface Props {
   post: Post
@@ -9,8 +8,6 @@ interface Props {
 
 const { post } = Astro.props
 const { translate: t } = Astro.locals
-
-const categoryList = post.data.categories ?? []
 ---
 
 <header flex="~ col gap-2">
@@ -20,6 +17,5 @@ const categoryList = post.data.categories ?? []
   <div class="text-3.5">
     <span>{t(post.data.modDate ? 'updated_at' : 'posted_at')}</span>
     <time>{formatDate(post.data.modDate ?? post.data.pubDate)}</time>
-    {categoryList.map((category) => <PostCategory category={category} />)}
   </div>
 </header>
