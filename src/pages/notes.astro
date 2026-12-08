@@ -18,9 +18,11 @@ const total = rendered.length
     <h2 class="stream-title font-header">随想</h2>
 
     {
-      rendered.length === 0 ? (
+      rendered.length === 0
+? (
         <p class="stream-empty">还没有随想。</p>
-      ) : (
+      )
+: (
         <div class="stream-list">
           {rendered.map(({ note, Content }, index) => (
             <article class="stream-card">
