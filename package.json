@@ -2,9 +2,9 @@
   "name": "rsgltzyd.github.io",
   "type": "module",
   "version": "1.0.0",
+  "packageManager": "npm@11.17.0",
   "description": "雨霖铃个人站点（活版印字 / Typography）",
   "license": "MIT",
-  "packageManager": "npm@11.17.0",
   "engines": {
     "node": ">=24",
     "npm": ">=11"
