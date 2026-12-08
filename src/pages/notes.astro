@@ -91,6 +91,11 @@ const total = rendered.length
     margin: 0;
   }
 
+  /* 随想里源文件的单个换行要真的换行显示 */
+  .stream-text :global(p) {
+    white-space: pre-line;
+  }
+
   .note-title {
     font-weight: 700;
   }
