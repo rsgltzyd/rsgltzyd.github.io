@@ -6,7 +6,7 @@
 
 ## 本地
 
-需要 Node.js 22。
+需要 Node.js 24、npm 11。版本以 `package.json` 的 `packageManager` 为准。
 
 ```sh
 npm ci
