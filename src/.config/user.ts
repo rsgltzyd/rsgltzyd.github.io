@@ -10,7 +10,7 @@ export const userConfig: Partial<UserConfig> = {
     socialLinks: [],
     navLinks: [
       { name: '文章', href: '/' },
-      { name: '信息流', href: '/notes' },
+      { name: '随想', href: '/notes' },
       { name: '关于', href: '/about' },
     ],
   },

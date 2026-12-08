@@ -86,6 +86,12 @@ const dark = themeConfig.appearance.theme === 'dark'
       }
 
       /* 页面过渡动画 */
+      @media (min-width: 1024px) {
+        html.is-changing {
+          overflow: hidden;
+          overflow: clip;
+        }
+      }
       html.is-animating .transition-swup-main {
         opacity: 0;
         transform: translateY(-1rem);

@@ -23,7 +23,7 @@ npm run preview
 ## 内容
 
 - 正文章：`src/content/posts/`（frontmatter 需要 `title`、`pubDate`）
-- 信息流短文：`src/content/notes/`（`pubDate` 必需，`title` 可选），页面路径 `/notes`，不进入首页与主 RSS
+- 随想：`src/content/notes/`（`pubDate` 必需，`title` 可选），页面路径 `/notes`，不进入首页与主 RSS
 - 关于：`src/content/spec/about.md`
 - 站点配置：只改 `src/.config/user.ts`，不要改 `default.ts`
 
