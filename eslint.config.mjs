@@ -13,5 +13,6 @@ export default antfu({
     'evidence/**',
     'dist/**',
     '.astro/**',
+    '**/*.md',
   ],
 })
