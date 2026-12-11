@@ -21,6 +21,11 @@ const dark = themeConfig.appearance.theme === 'dark'
     <ThemeScript />
     {/* 朱雀仿宋 webfont（unicode-range 切片，自托管） */}
     <link rel="stylesheet" href="/fonts/zhuque-fangsong/zhuque-fangsong.css" />
+    <script is:inline data-swup-ignore-script>
+      if (document.documentElement.classList.contains('animation-prepared')) {
+        document.documentElement.classList.add('fonts-waiting')
+      }
+    </script>
   </head>
 
   <body
@@ -45,6 +50,33 @@ const dark = themeConfig.appearance.theme === 'dark'
       <SiteFooter />
     </footer>
 
+    <script is:inline data-swup-ignore-script>
+      (() => {
+        const root = document.documentElement
+        if (!root.classList.contains('fonts-waiting'))
+          return
+        let started = false
+        const startAnimation = () => {
+          if (started)
+            return
+          started = true
+          root.classList.remove('fonts-waiting')
+        }
+        const timer = setTimeout(startAnimation, 350)
+        if (document.fonts && document.fonts.ready) {
+          requestAnimationFrame(() => {
+            document.fonts.ready.then(() => {
+              clearTimeout(timer)
+              startAnimation()
+            })
+          })
+        }
+        else {
+          clearTimeout(timer)
+          startAnimation()
+        }
+      })()
+    </script>
     <script>
       document.addEventListener('animationend', removeAnimation, false)
       function removeAnimation() {
@@ -56,12 +88,18 @@ const dark = themeConfig.appearance.theme === 'dark'
       /* 页面首次加载动画 */
       html.animation-prepared .transition-swup-header,
       html.animation-prepared .transition-swup-footer {
-        animation: fade-in-down 1s linear 1;
+        animation: fade-in-down 1s linear 1 both;
         --at-apply: 'lg-animate-name-fade-in-left';
       }
 
       html.animation-prepared .transition-swup-main {
-        animation: fade-in-down 1s linear 1;
+        animation: fade-in-down 1s linear 1 both;
+      }
+
+      html.animation-prepared.fonts-waiting .transition-swup-header,
+      html.animation-prepared.fonts-waiting .transition-swup-footer,
+      html.animation-prepared.fonts-waiting .transition-swup-main {
+        animation-play-state: paused;
       }
 
       @keyframes fade-in-down {

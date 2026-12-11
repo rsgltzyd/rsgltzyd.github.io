@@ -13,6 +13,7 @@ export default antfu({
     'evidence/**',
     'dist/**',
     '.astro/**',
+    'public/fonts/**',
     '**/*.md',
   ],
 })
