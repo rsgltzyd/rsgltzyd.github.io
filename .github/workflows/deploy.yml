@@ -3,6 +3,7 @@ name: Deploy blog
 on:
   push:
     branches: [main]
+    paths-ignore: ['trash/**']
   workflow_dispatch:
 
 permissions:
@@ -23,6 +24,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Detect changed files
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] && git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            changed=$(git diff --name-only HEAD~1 HEAD)
+            if [ -n "$changed" ] && [ -z "$(printf '%s\n' "$changed" | grep -Ev '^(src/content|trash)/')" ]; then
+              echo "code_changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "code_changed=true" >> "$GITHUB_OUTPUT"
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
@@ -31,13 +45,26 @@ jobs:
       - name: Activate pinned npm
         run: corepack enable && corepack prepare --activate
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --prefer-offline --no-audit --no-fund
+      - name: Restore Astro build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .astro
+            node_modules/.astro
+            node_modules/.vite
+          key: astro-build-${{ runner.os }}-${{ hashFiles('package-lock.json', 'astro.config.ts', 'uno.config.js') }}-${{ github.sha }}
+          restore-keys: |
+            astro-build-${{ runner.os }}-${{ hashFiles('package-lock.json', 'astro.config.ts', 'uno.config.js') }}-
+            astro-build-${{ runner.os }}-
       - name: Lint
+        if: steps.changes.outputs.code_changed == 'true'
         run: npm run lint
       - name: Type check
+        if: steps.changes.outputs.code_changed == 'true'
         run: npm run check
       - name: Build site
-        run: npm run build
+        run: npx astro build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

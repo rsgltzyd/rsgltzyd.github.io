@@ -25,12 +25,12 @@ const total = rendered.length
 : (
         <div class="stream-list">
           {rendered.map(({ note, Content }, index) => (
-            <article class="stream-card">
+            <article id={`note-${note.id}`} class="stream-card">
               <div class="stream-meta">
                 <time datetime={note.data.pubDate.toISOString()}>
                   {formatDate(note.data.pubDate, 'YYYY-MM-DD HH:mm')}
                 </time>
-                <span>#{total - index}</span>
+                <a class="stream-anchor" href={`#note-${note.id}`}>#{total - index}</a>
               </div>
               <div class="stream-text">
                 {note.data.title ? <p class="note-title">{note.data.title}</p> : null}
@@ -64,6 +64,17 @@ const total = rendered.length
     border: 1px solid color-mix(in srgb, var(--uno-colors-primary) 32%, transparent);
     border-top: 3px solid var(--uno-colors-primary);
     padding: 18px 22px 16px;
+    scroll-margin-top: 24px;
+  }
+
+  .stream-card:target {
+    outline: 2px solid var(--uno-colors-primary);
+    outline-offset: 2px;
+  }
+
+  .stream-anchor {
+    color: inherit;
+    text-decoration: none;
   }
 
   .stream-meta {
