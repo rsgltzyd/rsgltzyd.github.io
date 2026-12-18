@@ -17,6 +17,8 @@
     "lint:fix": "eslint . --fix",
     "check": "astro check",
     "typecheck": "tsc --noEmit",
+    "content:sync": "node scripts/publish-context.mjs sync",
+    "test:publish": "node --test tests/publish-context.test.mjs",
     "theme:create": "tsx scripts/create-post.ts",
     "theme:create-note": "tsx scripts/create-note.ts"
   },
