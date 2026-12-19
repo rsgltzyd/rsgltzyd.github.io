@@ -85,9 +85,15 @@ test('deploy workflow uses serialized content deployment and recovery triggers',
   assert.match(workflow, /types: \[pages-content-published\]/)
   assert.match(workflow, /cron: '\*\/30 \* \* \* \*'/)
   assert.match(workflow, /cancel-in-progress: false/)
+  assert.match(workflow, /permissions: \{\}/)
+  assert.match(workflow, /statuses: read/)
+  assert.match(workflow, /pages: write/)
+  assert.match(workflow, /id-token: write/)
+  assert.match(workflow, /statuses: write/)
   assert.match(workflow, /context=pages-content\/published/)
   assert.match(workflow, /steps\.content\.outputs\.skip != 'true'/)
-  assert.match(workflow, /failure\(\) && steps\.content\.outputs\.skip != 'true' && steps\.content\.outputs\.content_sha != '' && steps\.deployment\.outcome != 'success'/)
+  assert.match(workflow, /needs\.build\.outputs\.skip != 'true'/)
+  assert.match(workflow, /needs\.deploy\.result != 'success'/)
 })
 
 test('context snapshot replaces deleted files and preserves unrelated directories', () => {

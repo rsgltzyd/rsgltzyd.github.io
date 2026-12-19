@@ -15,11 +15,7 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-  statuses: write
+permissions: {}
 
 concurrency:
   group: pages
@@ -27,9 +23,12 @@ concurrency:
 
 jobs:
   build:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      statuses: read
+    outputs:
+      skip: ${{ steps.content.outputs.skip }}
+      content_sha: ${{ steps.content.outputs.content_sha }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -79,26 +78,50 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.skip != 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
-        if: steps.content.outputs.skip != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
+
+  record-status:
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.content_sha != ''
+    permissions:
+      statuses: write
+    runs-on: ubuntu-latest
+    steps:
       - name: Mark content published
-        if: success() && steps.content.outputs.skip != 'true'
+        if: needs.deploy.result == 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONTENT_SHA: ${{ needs.build.outputs.content_sha }}
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
         run: |
-          gh api --method POST "repos/${{ github.repository }}/statuses/${{ steps.content.outputs.content_sha }}" \
+          gh api --method POST "repos/${{ github.repository }}/statuses/$CONTENT_SHA" \
             -f state=success \
             -f context=pages-content/published \
             -f description="Published to GitHub Pages" \
-            -f target_url="${{ steps.deployment.outputs.page_url }}"
+            -f target_url="$PAGE_URL"
       - name: Mark deployment failed
-        if: failure() && steps.content.outputs.skip != 'true' && steps.content.outputs.content_sha != '' && steps.deployment.outcome != 'success'
+        if: needs.build.outputs.skip != 'true' && needs.deploy.result != 'success'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CONTENT_SHA: ${{ needs.build.outputs.content_sha }}
         run: |
-          gh api --method POST "repos/${{ github.repository }}/statuses/${{ steps.content.outputs.content_sha }}" \
+          gh api --method POST "repos/${{ github.repository }}/statuses/$CONTENT_SHA" \
             -f state=failure \
             -f context=pages-content/published \
             -f description="Pages deployment failed" \
