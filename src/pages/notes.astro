@@ -32,7 +32,7 @@ const total = rendered.length
                 </time>
                 <a class="stream-anchor" href={`#note-${note.id}`}>#{total - index}</a>
               </div>
-              <div class="stream-text">
+              <div class="stream-text font-header prose">
                 {note.data.title ? <p class="note-title">{note.data.title}</p> : null}
                 <Content />
               </div>
@@ -87,16 +87,22 @@ const total = rendered.length
   }
 
   .stream-text {
+    --note-line-height: 2.1;
+    --note-rule-color: color-mix(in srgb, var(--uno-colors-primary) 7%, transparent);
+
     margin-top: 10px;
+    max-width: none;
+    color: inherit;
     font-size: 1.05rem;
-    line-height: 36px;
+    line-height: var(--note-line-height);
+    letter-spacing: 0.08em;
     overflow-wrap: anywhere;
     background-image: linear-gradient(
       to bottom,
-      transparent 35px,
-      color-mix(in srgb, var(--uno-colors-primary) 22%, transparent) 35px
+      transparent calc(100% - 1px),
+      var(--note-rule-color) calc(100% - 1px)
     );
-    background-size: 100% 36px;
+    background-size: 100% calc(var(--note-line-height) * 1em);
   }
 
   .stream-text :global(p),
@@ -104,7 +110,17 @@ const total = rendered.length
     margin: 0;
   }
 
-  /* 随想里源文件的单个换行要真的换行显示 */
+  .stream-text :global(ol),
+  .stream-text :global(ul) {
+    margin: 0;
+    padding-inline-start: 1.75em;
+  }
+
+  .stream-text :global(li) {
+    margin: 0;
+    padding-inline-start: 0;
+  }
+
   .stream-text :global(p) {
     white-space: pre-line;
   }
