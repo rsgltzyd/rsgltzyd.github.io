@@ -43,7 +43,7 @@
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^22.16.4",
     "@types/sanitize-html": "^2.16.2",
-    "@unocss/astro": "^66.14.0",
+    "@unocss/astro": "^66.15.0",
     "@unocss/eslint-plugin": "^66.14.0",
     "@unocss/preset-attributify": "^66.14.0",
     "@unocss/reset": "^66.14.0",
